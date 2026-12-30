@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: green-dlymnt
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: green
+  template:
+    metadata:
+      labels:
+        app: green
+    spec:
+      containers:
+        - name: green-cntr
+          image: mayurpandit25/ecommerce-cartify:v2.0
+          ports:
+            - containerPort: 80      

@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blue-dlmt
+spec:
+  replicas: 10
+  selectors:
+    matchLabels:
+      app: blue
+  template:
+    metadata:
+      name: blue-tmlt
+      labels:
+        app: blue
+    spec:
+      containers:
+        - name: blue-cntr
+          image: mayurpandit25/ecommerce-cartify:v1.0
+          ports:
+            - containerPort: 80      
